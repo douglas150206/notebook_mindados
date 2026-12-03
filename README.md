@@ -193,8 +193,17 @@ lidos de `outputs/tabelas`, então ela é refeita depois de rodar o notebook:
 
 ```bash
 python seminario/figuras_seminario.py
+python seminario/preparar_demo.py      # base da demonstração (dados_demo.parquet)
 python seminario/gerar_pptx.py
 ```
+
+**Demonstração ao vivo.** `seminario/demo_ao_vivo.ipynb` roda em menos de um
+minuto e sem internet: mostra uma partida real (cotação → probabilidade →
+margem), os atributos que o modelo conhecia antes do jogo, o treino dos três
+modelos e a comparação com o mercado no teste, com os mesmos números do notebook
+completo. Basta deixar `dados_demo.parquet` na mesma pasta do notebook (no Colab,
+envie os dois arquivos). O arquivo é gerado por `preparar_demo.py`, que repete os
+passos de coleta, limpeza e atributos do notebook principal e confere o funil.
 
 ## Aula 7 — KNN: atividade avaliativa
 

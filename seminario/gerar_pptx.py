@@ -115,6 +115,12 @@ VAZ_AMOSTRAS, VAZ_CONFEREM = int(vazamento["amostras"].sum()), int(vazamento["co
 validacao = pd.read_csv(TABELAS / "validacao_hiperparametros.csv")
 TEMPORADAS_VALIDACAO = [c.replace("log_loss_", "") for c in validacao.columns if c.startswith("log_loss_2")]
 
+# Partida usada na demonstração ao vivo (seminario/demo_ao_vivo.ipynb)
+demo = pd.read_parquet(Path(__file__).resolve().parent / "dados_demo.parquet")
+DEMO = demo[(demo["HomeTeam"] == "Real Madrid") & (demo["AwayTeam"] == "Barcelona")
+            & (demo["data"] == "2024-10-26")].iloc[0]
+DEMO_PLACAR = f"{DEMO['HomeTeam']} {int(DEMO['FTHG'])} x {int(DEMO['FTAG'])} {DEMO['AwayTeam']}"
+
 assert TOP_ATRIBUTO == "dif_elo" and N_SUPERA == 0 and A_TODOS_ABAIXO and SEMPRE_NEGATIVO
 
 # Exemplo didático de cotação (valores ilustrativos, não são de uma partida real)
@@ -219,7 +225,8 @@ def cabecalho(slide, sobre, titulo, escuro=False):
           entrelinha=1.05)
 
 
-def rodape(slide, numero, escuro=False):
+def rodape(slide, escuro=False):
+    numero = len(prs.slides)                # o slide recém-criado é o último
     cor = SUAVE_ESCURO if escuro else SUAVE
     texto(slide, 128, 982, 1200, 34, "Eficiência das cotações · Mineração de Dados", tam=24, cor=cor)
     texto(slide, 1592, 982, 200, 34, str(numero), tam=24, cor=cor, alinhar=PP_ALIGN.RIGHT)
@@ -287,7 +294,7 @@ texto(s, 128, 760, 1664, 130,
       [[("Regra do projeto: ", {"negrito": True, "cor": TINTA}),
         "nenhum número é digitado à mão. Tudo sai da execução do notebook, e afirmação que não se confirma "
         "é relatada como tal, nunca contornada."]], tam=30, cor=SUAVE)
-rodape(s, 2)
+rodape(s)
 notas(s, "Apresentador 1 (cerca de 1 minuto). O trabalho responde três perguntas. Primeira: a margem que a casa "
          "embute nas cotações muda de um operador para outro e entre divisões? Segunda: as zebras, os resultados "
          "pouco prováveis, são superestimadas, ou seja, pagam menos do que deveriam? Isso tem nome na literatura: "
@@ -328,7 +335,7 @@ texto(s, 1292, 556, 460, 190, "As chances somam mais de 100%. O excesso é o luc
       "menos que o justo em todos os resultados.", tam=30, cor=TINTA)
 texto(s, 128, 800, 1664, 90, "Exemplo ilustrativo. No projeto, o mesmo cálculo é feito para cada partida e cada "
       "operador: probabilidade implícita, margem e probabilidade normalizada.", tam=24, cor=SUAVE)
-rodape(s, 3)
+rodape(s)
 notas(s, "Apresentador 1 (cerca de 1 minuto). Para entender o trabalho é preciso entender a cotação. Uma cotação de "
          f"{br(EXEMPLO[0][1], 2)} quer dizer que, se você apostar 1 real e acertar, recebe {br(EXEMPLO[0][1], 2)}. "
          f"Um dividido pela cotação dá a chance que a casa atribui: {br(100 / EXEMPLO[0][1])}%. Fazendo isso para os "
@@ -365,7 +372,7 @@ texto(s, 128, 800, 1664, 120,
         f"{milhar(N_TOTAL)} partidas baixadas (2000/01 a 2024/25) → {milhar(N_AMOSTRA)} na amostra (2005/06 a "
         f"2024/25) → {milhar(N_MODELAGEM)} na modelagem (os dois times com pelo menos 5 jogos anteriores). "
         "As 5 primeiras temporadas servem só de aquecimento para o histórico."]], tam=24, cor=SUAVE)
-rodape(s, 4)
+rodape(s)
 notas(s, "Apresentador 2 (cerca de 1 minuto). Organizamos tudo pelo CRISP-DM: entendimento do negócio, que é o que "
          "acabamos de ver, entendimento e preparação dos dados, modelagem, avaliação e implantação, que no nosso caso "
          "foi o resumo para a JECET. Os dados vêm do Football-Data.co.uk, que publica um arquivo por temporada com "
@@ -386,7 +393,7 @@ texto(s, 128, 830, 800, 120,
 texto(s, 992, 830, 800, 120,
       [[(f"A 2ª divisão é mais cara em {PAISES_2A_MAIOR} de 5 países, ", {"negrito": True, "cor": TINTA}),
         f"{br(DIF_DIV_MEDIA, 2)} ponto a mais em média: menos dinheiro apostado, mais incerteza."]], tam=24, cor=SUAVE)
-rodape(s, 5)
+rodape(s)
 notas(s, f"Apresentador 2 (cerca de 1 minuto). Primeira pergunta: confirmada. À esquerda, a margem média de cada "
          f"operador no período em que todos existem, {JANELA}. A {OP_MIN} cobra {br(MARGEM_MIN, 2)}% e a {OP_MAX} "
          f"{br(MARGEM_MAX, 2)}%: quase três vezes mais. A Bet365, em laranja, que é o mercado que usamos, fica no "
@@ -412,7 +419,7 @@ for i, (numero, legenda, cor) in enumerate(fatos):
     texto(s, 1292, y + 84, 500, 100, legenda, tam=24, cor=SUAVE)
 texto(s, 128, 870, 1100, 70, "Barras: retorno médio de apostar 1 real em cada resultado; traço: intervalo de confiança de 95%.",
       tam=24, cor=SUAVE)
-rodape(s, 6)
+rodape(s)
 notas(s, "Apresentador 2 (cerca de 1 minuto). Segunda pergunta: também confirmada. Simulamos apostar 1 real em cada "
          "resultado e medimos o retorno médio por faixa de cotação. Todas as faixas dão prejuízo, mas o prejuízo "
          f"cresce com a cotação: {br(RET_FAVORITO)}% nos favoritos e {br(RET_AZARAO)}% nas zebras com cotação acima "
@@ -448,7 +455,7 @@ for i, (titulo, detalhe) in enumerate(atributos):
     cartao(s, x, y, 816, 176)
     texto(s, x + 36, y + 24, 744, 50, titulo, tam=40, fonte=TITULO, negrito=True)
     texto(s, x + 36, y + 80, 744, 90, detalhe, tam=24, cor=SUAVE)
-rodape(s, 7)
+rodape(s)
 notas(s, "Apresentador 3 (cerca de 1 minuto). O cuidado mais importante da preparação é o vazamento de dados. Para "
          "prever uma partida, o modelo só pode usar o que se sabia antes do apito. Se ele visse os gols ou os chutes "
          "do próprio jogo, acertaria quase tudo e o resultado seria falso. Então criamos médias móveis dos últimos 5 "
@@ -489,7 +496,7 @@ texto(s, 128, 860, 1664, 60,
       [[("Adversário: ", {"negrito": True, "cor": TINTA}),
         "o mercado, ou seja, apostar sempre no favorito da Bet365. Métricas: acurácia, log loss e RPS."]],
       tam=24, cor=SUAVE)
-rodape(s, 8)
+rodape(s)
 notas(s, "Apresentador 3 (cerca de 1 minuto). Na modelagem, a divisão foi temporal: treinamos com 2005/06 a 2021/22, "
          f"{milhar(N_TREINO)} partidas, e testamos nas três temporadas seguintes, {milhar(N_TESTE)} partidas. Não "
          "embaralhamos, porque na vida real só se conhece o passado. Testamos três modelos: árvore de decisão, "
@@ -497,6 +504,46 @@ notas(s, "Apresentador 3 (cerca de 1 minuto). Na modelagem, a divisão foi tempo
          "de dentro do treino; o teste só foi usado no final. E fizemos duas variantes: a A usa só o histórico dos "
          "times, e a B junta o histórico com as probabilidades da própria Bet365. O adversário é o mercado: apostar "
          "sempre no favorito da casa.")
+
+# ---------------------------------------------------------------------------
+# Demonstração ao vivo
+# ---------------------------------------------------------------------------
+s = novo_slide(TINTA)
+cabecalho(s, "Demonstração", "Ao vivo: o modelo funcionando", escuro=True)
+passos = [
+    ("Uma partida real", f"{DEMO_PLACAR}: cotação, probabilidade e margem"),
+    ("Antes do apito", "O Elo e as médias dos últimos 5 jogos de cada time"),
+    ("Treino em segundos", "Os 3 modelos aprendem só com 2005/06 a 2021/22"),
+    ("Quem acerta mais", f"Modelos contra o mercado nas {milhar(N_TESTE)} partidas do teste"),
+]
+for i, (titulo, detalhe) in enumerate(passos):
+    y = 300 + i * 150
+    forma(s, 128, y + 12, 64, 64, AZUL_TEXTO, raio=32, tipo=MSO_SHAPE.OVAL)
+    texto(s, 128, y + 12, 64, 64, str(i + 1), tam=30, fonte=TITULO, negrito=True, cor=PAPEL,
+          alinhar=PP_ALIGN.CENTER, ancora=MSO_ANCHOR.MIDDLE)
+    texto(s, 224, y, 900, 50, titulo, tam=40, fonte=TITULO, negrito=True, cor=PAPEL)
+    texto(s, 224, y + 58, 980, 80, detalhe, tam=30, cor=SUAVE_ESCURO)
+cartao(s, 1252, 300, 540, 560, escuro=True)
+texto(s, 1292, 340, 460, 36, "PLANO B", tam=24, fonte=MONO, negrito=True, cor=LARANJA_CLARO)
+texto(s, 1292, 388, 460, 200, "Se algo falhar, o notebook já está salvo com todas as saídas: é só rolar a tela.",
+      tam=30, cor=PAPEL)
+texto(s, 1292, 620, 460, 220, [[("demo_ao_vivo.ipynb", {"fonte": MONO})], [("dados_demo.parquet", {"fonte": MONO})],
+      "Roda sem internet, em menos de 1 minuto."], tam=24, cor=SUAVE_ESCURO, espaco=8)
+rodape(s, escuro=True)
+notas(s, "Apresentador 3 (cerca de 1 minuto e 30 segundos). Agora vamos mostrar o modelo funcionando. "
+         "ANTES DA AULA: abrir demo_ao_vivo.ipynb no Jupyter ou no Colab, com dados_demo.parquet na mesma pasta, "
+         "rodar Executar tudo uma vez e deixar a aba aberta com o zoom aumentado (Ctrl +). "
+         "AO VIVO, uma célula por vez com Shift + Enter: "
+         f"(1) {DEMO_PLACAR}, em outubro de 2024: mostrar as cotações, a soma acima de 100% e a margem, e que o "
+         "favorito do mercado era o Real Madrid. "
+         "(2) O que o modelo sabia antes do jogo: o Elo e as médias dos últimos 5 jogos dos dois times. "
+         "(3) Treinar os três modelos, só com o passado: leva poucos segundos. "
+         "(4) A previsão de cada modelo para essa partida, ao lado da do mercado: mostrar no gráfico quem deu mais "
+         "chance para o que realmente aconteceu. Um jogo só não prova nada, por isso a última célula olha todas as "
+         f"{milhar(N_TESTE)} partidas do teste. "
+         "(5) Quem acerta mais: o mercado continua na frente, os mesmos números que vamos mostrar no próximo slide. "
+         "Se algo der errado, não tente consertar ao vivo: o notebook já está salvo com as saídas, é só rolar. "
+         "Para caber nos 10 minutos, encurte as falas dos slides 4 e 11.")
 
 # ---------------------------------------------------------------------------
 # 9. Pergunta 3: acurácia
@@ -515,8 +562,8 @@ for i, (numero, legenda, cor) in enumerate(fatos):
     texto(s, 1292, y + 84, 500, 100, legenda, tam=24, cor=SUAVE)
 texto(s, 128, 870, 1100, 70, "Círculo cheio: variante A (só histórico). Círculo vazio: variante B (histórico + cotações).",
       tam=24, cor=SUAVE)
-rodape(s, 9)
-notas(s, f"Apresentador 4 (cerca de 1 minuto). Agora a terceira pergunta. No teste, o mercado acertou "
+rodape(s)
+notas(s, f"Apresentador 4 (cerca de 1 minuto). Como vimos na demonstração: no teste, o mercado acertou "
          f"{br(100 * ACC_MERCADO)}% dos resultados. O melhor modelo só com o histórico dos times, a "
          f"{MELHOR_A.lower()}, acertou {br(100 * ACC_MELHOR_A)}%. Para comparar, chutar sempre o mandante dá "
          f"{br(100 * ACC_MANDANTE)}%, então os modelos aprenderam bastante, mas ainda ficaram atrás do mercado. Mesmo "
@@ -543,7 +590,7 @@ texto(s, 128, 840, 1664, 90,
       [[("Consistência: ", {"negrito": True, "cor": TINTA}),
         f"em {N_RECORTES} recortes de temporada × liga, o melhor modelo da variante A supera o mercado em no máximo "
         f"{MAX_RECORTES_A}."]], tam=24, cor=SUAVE)
-rodape(s, 10)
+rodape(s)
 notas(s, "Apresentador 4 (cerca de 1 minuto). Diferenças pequenas podem ser sorte, então testamos. Comparamos modelo "
          "e mercado nas mesmas partidas, com bootstrap pareado e teste de McNemar. Cada linha é um modelo: o ponto "
          "é a diferença de acurácia e a barra é o intervalo de confiança de 95%. Na variante A todas as barras ficam "
@@ -581,7 +628,7 @@ texto(s, 128, 778, 1664, 150,
        [("Recado final: ", {"negrito": True, "cor": LARANJA_TEXTO}),
         "o retorno esperado de apostar é negativo em todas as faixas de cotação."]],
       tam=24, cor=SUAVE, espaco=12)
-rodape(s, 11)
+rodape(s)
 notas(s, "Apresentador 4 (cerca de 1 minuto). Resumindo as três respostas. A margem varia: sim, entre casas e entre "
          "divisões. As zebras são superestimadas: sim, quanto maior a cotação, maior a perda. E o modelo bate o "
          f"mercado: não. O melhor modelo só com histórico ficou {br(DIST_MELHOR_A, 2)} ponto atrás, perto, mas sem "
