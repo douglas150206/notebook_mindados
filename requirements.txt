@@ -30,3 +30,6 @@ pyarrow==26.0.0
 
 # Aula 7 (KNN): relatório em PDF
 reportlab==4.2.5
+
+# Seminário: apresentação em PowerPoint (seminario/gerar_pptx.py)
+python-pptx==1.0.2

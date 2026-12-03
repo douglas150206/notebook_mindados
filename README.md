@@ -60,6 +60,7 @@ funciona como cache e nada é baixado de novo.
 ├── requirements.txt           versões fixadas
 ├── mineracao_bets.ipynb       notebook principal (executado, com saídas salvas)
 ├── brasileirao_2026.ipynb     notebook complementar do Brasileirão 2026
+├── seminario/                 apresentação do seminário (.pptx) e scripts que a geram
 ├── aulas/
 │   └── aula07_knn/            Aula 7 (KNN): notebook da atividade avaliativa,
 │                              relatório em PDF e gerar_relatorio.py
@@ -183,6 +184,17 @@ muda o preço pago por essa chance.
 > inclusive apostando apenas onde o modelo enxerga vantagem — filtrar por valor
 > esperado **piora** o retorno, porque quando o modelo discorda muito do mercado
 > em geral quem está errado é o modelo.
+
+## Seminário
+
+`seminario/Seminario_Eficiencia_Cotacoes.pptx` é a apresentação de 10 minutos do
+trabalho, com roteiro nas notas do apresentador. Os números e os gráficos são
+lidos de `outputs/tabelas`, então ela é refeita depois de rodar o notebook:
+
+```bash
+python seminario/figuras_seminario.py
+python seminario/gerar_pptx.py
+```
 
 ## Aula 7 — KNN: atividade avaliativa
 
