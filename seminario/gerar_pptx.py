@@ -327,8 +327,7 @@ s = novo_slide()
 cabecalho(s, "O que investigamos", "Três perguntas sobre as cotações")
 perguntas = [
     ("01", "A margem da casa muda?", "Comparamos quanto cada casa cobra e se a 2ª divisão é mais cara que a 1ª."),
-    ("02", "As zebras pagam menos do que deveriam?", "Verificamos se a casa exagera a chance das zebras: o viés "
-                                                     "favorito-azarão."),
+    ("02", "As zebras pagam menos?", "Verificamos se a casa exagera a chance das zebras: o viés favorito-azarão."),
     ("03", "Um modelo prevê melhor que a casa?", "Árvore de decisão, regressão logística e floresta aleatória "
                                                  "contra as cotações."),
 ]
@@ -500,7 +499,7 @@ for i, (numero, legenda, cor) in enumerate(fatos):
     y = 310 + i * 196
     texto(s, 1292, y, 500, 76, numero, tam=64, fonte=TITULO, negrito=True, cor=cor)
     texto(s, 1292, y + 84, 500, 100, legenda, tam=24, cor=SUAVE)
-texto(s, 128, 860, 1100, 80, "Cada barra: quanto se ganha ou perde, em média, apostando R$ 1 em todos os resultados "
+texto(s, 128, 881, 1100, 80, "Cada barra: quanto se ganha ou perde, em média, apostando R$ 1 em todos os resultados "
       "daquela faixa. O traço preto é a margem de erro (intervalo de confiança de 95%).", tam=24, cor=SUAVE)
 rodape(s)
 notas(s, roteiro(
@@ -721,7 +720,7 @@ fatos = [
     ("Variante A", "perde nos três modelos: a margem de erro inteira fica do lado do mercado", TINTA),
     ("Variante B", "empate estatístico: a margem de erro inclui o zero, então não há vencedor", TINTA),
 ]
-for (titulo, legenda, cor), y in zip(fatos, [300, 488, 644]):
+for (titulo, legenda, cor), y in zip(fatos, [300, 511, 655]):
     texto(s, 1252, y, 540, 76, titulo, tam=64 if y == 300 else 40, fonte=TITULO, negrito=True, cor=cor)
     texto(s, 1252, y + (84 if y == 300 else 56), 540, 100, legenda, tam=24, cor=SUAVE)
 texto(s, 128, 830, 1664, 130,
