@@ -9,7 +9,7 @@ A,Árvore de decisão,"{'max_depth': 12, 'min_samples_leaf': 50}",1.15268,1.1011
 A,Árvore de decisão,"{'max_depth': 12, 'min_samples_leaf': 200}",1.019408,1.02757,1.020188,1.010467
 A,Regressão logística,{'C': 0.01},0.995949,0.99139,1.004225,0.992231
 A,Regressão logística,{'C': 0.1},0.996032,0.991482,1.004382,0.992232
-A,Regressão logística,{'C': 1.0},0.996031,0.99147,1.004423,0.992201
+A,Regressão logística,{'C': 1.0},0.996014,0.99147,1.004423,0.992148
 A,Regressão logística,{'C': 10.0},0.996019,0.991508,1.004413,0.992136
 A,Floresta aleatória,"{'max_depth': 10, 'min_samples_leaf': 20}",0.996989,0.992438,1.003745,0.994784
 A,Floresta aleatória,"{'max_depth': 10, 'min_samples_leaf': 50}",0.997548,0.992899,1.004366,0.995379
@@ -26,7 +26,7 @@ B,Árvore de decisão,"{'max_depth': 12, 'min_samples_leaf': 200}",0.998134,0.99
 B,Regressão logística,{'C': 0.01},0.980409,0.978582,0.985112,0.977534
 B,Regressão logística,{'C': 0.1},0.980487,0.978786,0.985149,0.977525
 B,Regressão logística,{'C': 1.0},0.980527,0.978887,0.985118,0.977577
-B,Regressão logística,{'C': 10.0},0.980526,0.978843,0.985119,0.977617
+B,Regressão logística,{'C': 10.0},0.980526,0.978843,0.98512,0.977617
 B,Floresta aleatória,"{'max_depth': 10, 'min_samples_leaf': 20}",0.982294,0.979089,0.9867,0.981093
 B,Floresta aleatória,"{'max_depth': 10, 'min_samples_leaf': 50}",0.98216,0.979127,0.985935,0.981417
 B,Floresta aleatória,"{'max_depth': None, 'min_samples_leaf': 20}",0.981859,0.978053,0.98703,0.980494

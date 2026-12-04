@@ -964,16 +964,51 @@ def estilo_padrao() -> None:
     plt.close("all")
 
 
+# Figuras da apresentação: as mesmas contas do notebook, desenhadas para ler num
+# slide (letras grandes, sem título, fundo igual ao dos slides). Os slides do
+# seminário usam exatamente estes arquivos (outputs/figuras/apresentacao_*.png).
+PAPEL_SLIDES = "#F5F3EE"
+TINTA_SLIDES = "#14202E"
+SUAVE_SLIDES = "#4A5666"
+LINHA_SLIDES = "#D8D3C8"
+AZUL_SLIDES = "#2A78D6"
+AZUL_ESCURO_SLIDES = "#1D5FB0"
+LARANJA_SLIDES = "#EB6834"
+
+
+def estilo_apresentacao():
+    """Contexto do matplotlib para as figuras usadas nos slides do seminário."""
+    import matplotlib.pyplot as plt
+    from matplotlib import font_manager
+
+    instaladas = {fonte.name for fonte in font_manager.fontManager.ttflist}
+    return plt.rc_context({
+        "font.family": "Inter" if "Inter" in instaladas else "DejaVu Sans",
+        "font.size": 17, "text.color": TINTA_SLIDES, "axes.labelcolor": TINTA_SLIDES,
+        "axes.labelsize": 17, "xtick.labelsize": 17, "ytick.labelsize": 17,
+        "xtick.color": SUAVE_SLIDES, "ytick.color": TINTA_SLIDES, "axes.edgecolor": LINHA_SLIDES,
+        "axes.linewidth": 0.8, "figure.facecolor": PAPEL_SLIDES, "axes.facecolor": PAPEL_SLIDES,
+        "axes.spines.top": False, "axes.spines.right": False, "axes.grid": True,
+        "grid.color": LINHA_SLIDES, "grid.linewidth": 0.8, "axes.axisbelow": True,
+        "legend.fontsize": 16, "legend.frameon": False, "axes.unicode_minus": True,
+    })
+
+
+def formatar_slide(valor: float, casas: int = 1) -> str:
+    """Como ``formatar_br``, com o sinal de menos tipográfico usado nos slides."""
+    return formatar_br(valor, casas).replace("-", "−")
+
+
 def mapa_sequencial():
     """Colormap de um único tom para matrizes de confusão e mapas de calor."""
     from matplotlib.colors import LinearSegmentedColormap
     return LinearSegmentedColormap.from_list("azul_sequencial", RAMPA_SEQUENCIAL)
 
 
-def salvar_figura(figura, nome: str) -> Path:
+def salvar_figura(figura, nome: str, fundo: str = SUPERFICIE) -> Path:
     """Salva em ``outputs/figuras`` a 150 dpi e devolve o caminho."""
     caminho = DIR_FIGURAS / f"{nome}.png"
-    figura.savefig(caminho, dpi=150, bbox_inches="tight", facecolor=SUPERFICIE)
+    figura.savefig(caminho, dpi=150, bbox_inches="tight", facecolor=fundo)
     return caminho
 
 

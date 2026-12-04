@@ -1,10 +1,11 @@
 """Gera a apresentação do seminário (PowerPoint, abre no Google Apresentações).
 
 Todos os números vêm das tabelas que o notebook mineracao_bets.ipynb grava em
-outputs/tabelas, e os gráficos de seminario/figuras (python seminario/figuras_seminario.py).
+outputs/tabelas, e todos os gráficos são as figuras que o próprio notebook gera em
+outputs/figuras/apresentacao_*.png (uma em cada seção: 4.1, 4.2, 4.5, 7.2 e 7.4).
+Assim, cada gráfico dos slides é exatamente o gráfico que aparece no notebook.
 
-Uso (na raiz do repositório):
-    python seminario/figuras_seminario.py
+Uso (na raiz do repositório, depois de executar o notebook):
     python seminario/gerar_pptx.py
 """
 from pathlib import Path
@@ -20,7 +21,7 @@ from PIL import Image
 
 RAIZ = Path(__file__).resolve().parents[1]
 TABELAS = RAIZ / "outputs" / "tabelas"
-FIGURAS = Path(__file__).resolve().parent / "figuras"
+FIGURAS = RAIZ / "outputs" / "figuras"            # figuras geradas pelo notebook
 SAIDA = Path(__file__).resolve().parent / "Seminario_Eficiencia_Cotacoes.pptx"
 
 # Paleta e tipografia
@@ -454,8 +455,8 @@ notas(s, roteiro(
 # ---------------------------------------------------------------------------
 s = novo_slide()
 cabecalho(s, "Pergunta 1 · resposta: sim", "A margem muda entre casas e divisões")
-imagem(s, "margem_operadores", 128, 290, w=800)
-imagem(s, "margem_divisoes", 992, 290, w=800)
+imagem(s, "apresentacao_margem_operadores", 128, 290, w=800)
+imagem(s, "apresentacao_margem_divisoes", 992, 290, w=800)
 texto(s, 128, 830, 800, 120,
       [[(f"A {OP_MIN} cobra {br(MARGEM_MIN, 2)}%; a {OP_MAX}, {br(MARGEM_MAX, 2)}%: {br(RAZAO_MARGEM)} vezes "
          "mais. ", {"negrito": True, "cor": TINTA}),
@@ -471,7 +472,8 @@ notas(s, roteiro(
     f"está a Bet365, a casa que usamos como referência no resto do trabalho; ela fica no meio, com "
     f"{br(MARGEM_BET365, 2)}%. No gráfico da direita, cada linha é um país: a bolinha azul é a 1ª divisão e o "
     f"quadrado laranja é a 2ª. Nos {PAISES_2A_MAIOR} países o quadrado fica à direita, ou seja, a 2ª divisão é mais "
-    f"cara: em média, {br(DIF_DIV_MEDIA, 2)} ponto percentual a mais. Um detalhe que não está no gráfico: a margem "
+    f"cara: em média, {br(DIF_DIV_MEDIA, 2)} ponto percentual a mais. Um detalhe que aparece no gráfico de linhas da "
+    "seção 4.1 do notebook: a margem "
     f"da Bet365 caiu bastante com o tempo, de {br(B365_INICIO)}% em 2005/06 para {br(B365_FIM)}% em 2024/25. Então a "
     "resposta da primeira pergunta é sim: a margem muda, e de forma consistente.",
     ["O que é ponto percentual? É a diferença direta entre duas porcentagens: de 6% para 7% é 1 ponto percentual.",
@@ -480,7 +482,9 @@ notas(s, roteiro(
      "países. Os dois foram atendidos.",
      "Por que a 2ª divisão é mais cara? Os dados mostram que é, mas o trabalho não testou o motivo. Uma hipótese é "
      "que ligas menores movimentam menos dinheiro e têm menos informação disponível, e a casa se protege cobrando "
-     "mais."],
+     "mais.",
+     "De onde vêm estes gráficos? Do notebook: o da esquerda é gerado na seção 4.1 e o da direita na seção 4.2, "
+     "a partir das mesmas tabelas que aparecem lá."],
     "A margem existe em todo lugar. Mas será que ela pesa igual sobre todos os resultados?"))
 
 # ---------------------------------------------------------------------------
@@ -488,7 +492,7 @@ notas(s, roteiro(
 # ---------------------------------------------------------------------------
 s = novo_slide()
 cabecalho(s, "Pergunta 2 · resposta: sim", "Quanto maior a cotação, mais se perde")
-imagem(s, "retorno_faixas", 128, 296, w=1100)
+imagem(s, "apresentacao_retorno_faixas", 128, 296, w=1100)
 fatos = [
     (br(RET_FAVORITO) + "%", f"em média, por real apostado nos favoritos (cotação {FAIXA_FAVORITO})", AZUL_TEXTO),
     (br(RET_AZARAO) + "%", f"em média, por real apostado nas zebras (cotação {FAIXA_AZARAO})", LARANJA_TEXTO),
@@ -521,7 +525,9 @@ notas(s, roteiro(
      "confirmou o mesmo padrão.",
      f"Por que a margem de erro das zebras vai de {br(IC_AZARAO[0])}% a {br(IC_AZARAO[1])}%? Porque há poucas "
      "apostas com cotação acima de 10 e os prêmios são altos, então o resultado varia muito. Mesmo assim, o "
-     "intervalo inteiro é negativo."],
+     "intervalo inteiro é negativo.",
+     "De onde vem este gráfico? Da seção 4.5 do notebook, que o gera a partir da tabela de retorno por faixa de "
+     "cotação."],
     "Até aqui olhamos só as cotações. Agora vem a parte de mineração de dados: será que um modelo faz melhor?"))
 
 # ---------------------------------------------------------------------------
@@ -676,7 +682,7 @@ notas(s, roteiro(
 # ---------------------------------------------------------------------------
 s = novo_slide()
 cabecalho(s, "Pergunta 3 · resposta: não", "Nenhum modelo acertou mais que o mercado")
-imagem(s, "acuracia_modelos", 128, 290, w=1100)
+imagem(s, "apresentacao_acuracia_modelos", 128, 290, w=1100)
 fatos = [
     (br(100 * ACC_MERCADO) + "%", "de acertos do mercado (apostar sempre no favorito da Bet365)", LARANJA_TEXTO),
     (br(100 * ACC_MELHOR_A) + "%", f"do melhor modelo só com histórico ({MELHOR_A.lower()}, variante A)", AZUL_TEXTO),
@@ -705,7 +711,8 @@ notas(s, roteiro(
      f"provável: o mercado apontou o empate como favorito em só {br(EMPATES_FAVORITO, 2)}% das partidas. Quem "
      "escolhe sempre o favorito praticamente desiste de acertar os empates.",
      "Qual atributo mais pesou? A diferença de Elo entre os dois times, medida pela importância por permutação "
-     "na floresta aleatória: embaralhamos um atributo por vez e vemos quanto a acurácia cai."],
+     "na floresta aleatória: embaralhamos um atributo por vez e vemos quanto a acurácia cai.",
+     "De onde vem este gráfico? Da seção 7.2 do notebook, que o gera a partir da tabela de métricas do teste."],
     "Mas uma diferença de menos de um ponto pode ser só sorte. Então fomos testar."))
 
 # ---------------------------------------------------------------------------
@@ -713,7 +720,7 @@ notas(s, roteiro(
 # ---------------------------------------------------------------------------
 s = novo_slide()
 cabecalho(s, "Pergunta 3 · a diferença é real?", "O mercado vence a variante A e empata com a B")
-imagem(s, "diferenca_mercado", 128, 296, w=1060)
+imagem(s, "apresentacao_diferenca_mercado", 128, 296, w=1060)
 fatos = [
     (f"{N_SUPERA} de {len(comp)}", "modelos superaram o mercado com significância estatística (diferença maior "
                                    "do que o acaso explicaria)", AZUL_TEXTO),
@@ -751,7 +758,9 @@ notas(s, roteiro(
      "se os dois fossem igualmente bons. Abaixo de 5%, consideramos que não é acaso. Para a "
      f"{MELHOR_A.lower()} da variante A, o p-valor foi {br(P_MELHOR_A, 3)}; na variante B, todos ficaram acima de 5%.",
      "Por que usar dois testes? O bootstrap mostra o tamanho da diferença e a incerteza dela; o McNemar confirma se "
-     "os erros dos dois são diferentes. Usar os dois juntos deixa o critério mais exigente."],
+     "os erros dos dois são diferentes. Usar os dois juntos deixa o critério mais exigente.",
+     "De onde vem este gráfico? Da seção 7.4 do notebook, que o gera a partir da tabela do bootstrap pareado e "
+     "do teste de McNemar."],
     "Com isso, temos as três respostas."))
 
 # ---------------------------------------------------------------------------

@@ -3,7 +3,7 @@ NÚMEROS PARA O RESUMO — JECET 2026
 Eficiência das cotações de apostas esportivas
 Mineração de Dados — ADS, IFSP Câmpus Jacareí
 ==============================================================================
-Gerado pela execução do notebook em 22/09/2026 12:54
+Gerado pela execução do notebook em 04/12/2026 13:25
 Fonte dos dados: Football-Data.co.uk (250 de 250 arquivos via espelho público — ver Decisões e limitações)
 
 ------------------------------------------------------------------------------

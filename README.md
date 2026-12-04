@@ -188,11 +188,21 @@ muda o preço pago por essa chance.
 ## Seminário
 
 `seminario/Seminario_Eficiencia_Cotacoes.pptx` é a apresentação de 10 minutos do
-trabalho, com roteiro nas notas do apresentador. Os números e os gráficos são
-lidos de `outputs/tabelas`, então ela é refeita depois de rodar o notebook:
+trabalho, com roteiro nas notas do apresentador. Tudo nela sai do notebook: os
+números vêm de `outputs/tabelas` e cada gráfico é a figura que o próprio notebook
+gera, na seção correspondente, em `outputs/figuras/apresentacao_*.png`:
+
+| Slide | Gráfico | Seção do notebook |
+|---|---|---|
+| 5 (esquerda) | margem média por casa, 2012/13 a 2022/23 | 4.1 |
+| 5 (direita) | margem da Bet365, 1ª x 2ª divisão | 4.2 |
+| 6 | retorno médio por faixa de cotação | 4.5 |
+| 10 | acurácia no teste, modelos x mercado | 7.2 |
+| 11 | diferença para o mercado, com IC 95% | 7.4 |
+
+Depois de executar o notebook, a apresentação é refeita com:
 
 ```bash
-python seminario/figuras_seminario.py
 python seminario/preparar_demo.py      # base da demonstração (dados_demo.parquet)
 python seminario/gerar_pptx.py
 ```
